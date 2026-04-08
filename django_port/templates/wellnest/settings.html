@@ -1,0 +1,55 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<div class="max-w-[700px] mx-auto space-y-8">
+  <h1 class="font-heading text-3xl font-semibold">Settings ⚙️</h1>
+  <section class="wn-card">
+    <h2 class="font-heading text-xl font-semibold mb-4">Profile</h2>
+    <div class="grid grid-cols-2 gap-4">
+      <div><label class="text-sm font-medium mb-1 block">First Name</label><input value="Priya" class="wn-input" /></div>
+      <div><label class="text-sm font-medium mb-1 block">Last Name</label><input value="Sharma" class="wn-input" /></div>
+      <div><label class="text-sm font-medium mb-1 block">Phone</label><input class="wn-input" placeholder="+91..." /></div>
+      <div><label class="text-sm font-medium mb-1 block">City</label><input class="wn-input" placeholder="Mumbai" /></div>
+    </div>
+    <button class="wn-btn-primary mt-4">Save Changes</button>
+  </section>
+  <section class="wn-card">
+    <h2 class="font-heading text-xl font-semibold mb-4">Family Connection</h2>
+    <p class="text-sm text-muted-foreground mb-4">Connect the mother and child by email. Both dashboards can use the same link.</p>
+    <form method="post" class="space-y-3">
+      {% csrf_token %}
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-sm font-medium mb-1 block">Mother Email</label>
+          <input name="mother_email" value="{{ mother_email }}" type="email" class="wn-input" placeholder="mother@email.com" />
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1 block">Child Email</label>
+          <input name="child_email" value="{{ child_email }}" type="email" class="wn-input" placeholder="child@email.com" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-sm font-medium mb-1 block">Mother Name</label>
+          <input name="mother_name" class="wn-input" placeholder="Priya" />
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1 block">Child Name</label>
+          <input name="child_name" class="wn-input" placeholder="Ananya" />
+        </div>
+      </div>
+      <button type="submit" class="wn-btn-primary">Save Connection</button>
+    </form>
+    {% if family_link %}
+    <div class="mt-4 rounded-2xl p-4" style="background: hsl(var(--wn-green) / 0.08);">
+      <p class="text-sm font-medium">Linked emails</p>
+      <p class="text-sm text-muted-foreground mt-1">Mother: {{ family_link.mother_email }}</p>
+      <p class="text-sm text-muted-foreground">Child: {{ family_link.child_email }}</p>
+    </div>
+    {% endif %}
+  </section>
+  <section class="wn-card">
+    <h2 class="font-heading text-xl font-semibold mb-4">Account</h2>
+    <a href="/" class="wn-btn-outline w-full mb-3 text-center" style="border-color: hsl(var(--wn-coral)); color: hsl(var(--wn-coral));">Logout</a>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<div class="wn-card mb-4" style="border-left: 4px solid #f97316;">
+  <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background: #f9731620; color: #f97316;">HIGH</span>
+  <h4 class="font-medium mt-2">Mom's stress has been elevated for 3 days</h4>
+  <p class="text-sm text-muted-foreground mt-1">Her mood has been STRESSED or SAD consistently.</p>
+  <div class="flex gap-2 mt-3"><button class="wn-btn-primary text-sm h-9">I'm on it! 💪</button><button class="wn-btn-outline text-sm h-9">Send Care Pulse</button></div>
+</div>
+<div class="grid grid-cols-[400px_1fr] gap-6 max-[1200px]:grid-cols-1">
+  <div class="wn-card">
+    <h2 class="font-heading text-2xl font-semibold mb-4">Priya's Wellness 🌸</h2>
+    <div class="flex items-center gap-4 mb-4"><div class="w-16 h-16 rounded-full flex items-center justify-center text-3xl" style="background:#FFF3D0;">🌸</div><div><p class="font-medium text-lg">Happy</p><p class="text-sm text-muted-foreground italic">Feeling good today!</p></div></div>
+    <div class="space-y-2"><button class="wn-btn-coral w-full">Send Care Pulse 💛</button><button class="wn-btn-outline w-full">Send Love Note 💌</button><button class="wn-btn-outline w-full">Assign Gentle Goal 🎯</button></div>
+  </div>
+  <div class="grid grid-cols-2 gap-4 max-[900px]:grid-cols-1">
+    <div class="wn-card"><h3 class="font-heading text-base mb-3">Care Pulses Sent 💛</h3><div class="text-sm p-2 rounded-lg bg-secondary/50">Thinking of you 💛</div></div>
+    <div class="wn-card"><h3 class="font-heading text-base mb-3">Gentle Goals 🎯</h3><div class="text-sm p-2 rounded-lg bg-secondary/50">Go for a 10-min walk 🚶</div></div>
+    <div class="wn-card"><h3 class="font-heading text-base mb-3">Love Notes 💌</h3><div class="text-sm p-2 rounded-lg bg-secondary/50">Dear Mom, just wanted to say how much I appreciate everything you do...</div></div>
+    <div class="wn-card"><h3 class="font-heading text-base mb-3">Alert History</h3><canvas id="familyPie" height="120"></canvas></div>
+  </div>
+</div>
+{% endblock %}
+{% block page_js %}
+<script>
+const p = document.getElementById('familyPie');
+if (p) {
+  new Chart(p, {type:'doughnut', data:{labels:['High','Medium','Low'], datasets:[{data:[3,5,2], backgroundColor:['#f97316','#eab308','#3D9E7A']}]}, options:{plugins:{legend:{display:true, position:'bottom'}}}});
+}
+</script>
+{% endblock %}

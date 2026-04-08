@@ -1,0 +1,331 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<div class="child-dashboard page-fade">
+  <section class="child-hero wn-glass-card reveal-item">
+    <div>
+      <p class="eyebrow">Child Dashboard</p>
+      <h1 class="font-heading text-4xl font-semibold mt-2">Support your mother with one connected view</h1>
+      <p class="text-muted-foreground mt-3 max-w-2xl">
+        Keep an eye on her daily mood, send gentle support, and stay linked through email so both sides always share the same wellness connection.
+      </p>
+      <div class="hero-meta">
+        <span class="pill {% if connected %}pill-green{% else %}pill-coral{% endif %}">
+          {% if connected %}Connected by email{% else %}Not connected yet{% endif %}
+        </span>
+        <span class="pill pill-soft">Last updated 12 min ago</span>
+      </div>
+    </div>
+    <div class="child-connection-card halo-pulse">
+      <p class="eyebrow">Connection Status</p>
+      {% if connected %}
+      <div class="connection-status mt-2">
+        <strong>Mother Email</strong>
+        <span>{{ mother_email }}</span>
+      </div>
+      <div class="connection-status mt-2">
+        <strong>Child Email</strong>
+        <span>{{ child_email }}</span>
+      </div>
+      {% else %}
+      <div class="connection-status mt-2">
+        <strong>Connection Needed</strong>
+        <span>Add mother and child emails below to activate this dashboard link.</span>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="wn-card reveal-item connection-center">
+    <div class="section-head mb-4">
+      <div>
+        <p class="eyebrow">Email Connection Center</p>
+        <h2 class="font-heading text-2xl font-semibold">Link child and mother dashboards</h2>
+      </div>
+      <span class="pill {% if connected %}pill-green{% else %}pill-soft{% endif %}">
+        {% if connected %}Linked{% else %}Awaiting connection{% endif %}
+      </span>
+    </div>
+    <form method="post" class="connection-form">
+      {% csrf_token %}
+      <div class="grid grid-cols-2 gap-3 max-[800px]:grid-cols-1">
+        <div>
+          <label class="text-sm font-medium mb-1 block">Mother Name</label>
+          <input type="text" name="mother_name" class="wn-input" placeholder="Priya" value="{{ mother_name }}" />
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1 block">Child Name</label>
+          <input type="text" name="child_name" class="wn-input" placeholder="Ananya" value="{{ child_name }}" />
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1 block">Mother Email</label>
+          <input type="email" name="mother_email" class="wn-input" placeholder="mother@email.com" value="{{ mother_email }}" required />
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1 block">Child Email</label>
+          <input type="email" name="child_email" class="wn-input" placeholder="child@email.com" value="{{ child_email }}" required />
+        </div>
+      </div>
+      <div class="connection-actions">
+        <button type="submit" class="wn-btn-primary">Save Connection</button>
+        {% if connected %}
+        <span class="text-sm text-muted-foreground">This child dashboard is currently linked to <strong>{{ mother_email }}</strong>.</span>
+        {% else %}
+        <span class="text-sm text-muted-foreground">No active link yet. Save emails to connect.</span>
+        {% endif %}
+      </div>
+    </form>
+  </section>
+
+  <section class="grid grid-cols-[1.35fr_1fr] gap-6 mt-6 max-[1100px]:grid-cols-1">
+    <div class="space-y-6">
+      <div class="wn-card reveal-item">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Mother Vitals</p>
+            <h2 class="font-heading text-2xl font-semibold">Live wellness vitals</h2>
+          </div>
+          <span class="pill pill-soft">Synced {{ mother_vitals.last_sync }}</span>
+        </div>
+        <div class="status-grid mt-4">
+          <div class="status-card mood-neutral"><span>Heart Rate</span><strong>{{ mother_vitals.heart_rate }}</strong></div>
+          <div class="status-card mood-happy"><span>Sleep</span><strong>{{ mother_vitals.sleep }}</strong></div>
+          <div class="status-card mood-stressed"><span>Stress</span><strong>{{ mother_vitals.stress }}</strong></div>
+          <div class="status-card mood-happy"><span>Mood</span><strong>{{ mother_vitals.mood }}</strong></div>
+          <div class="status-card mood-neutral"><span>Activity</span><strong>{{ mother_vitals.activity }}</strong></div>
+          <div class="status-card mood-happy"><span>Hydration</span><strong>{{ mother_vitals.hydration }}</strong></div>
+        </div>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Mother’s Daily Mood</p>
+            <h2 class="font-heading text-2xl font-semibold">Mood, status, and last update</h2>
+          </div>
+          <span class="pill pill-green">Updated 12 min ago</span>
+        </div>
+        <div class="status-grid mt-4">
+          <div class="status-card mood-happy">
+            <span>Status</span>
+            <strong>Resting at home</strong>
+          </div>
+          <div class="status-card mood-neutral">
+            <span>Today’s mood</span>
+            <strong>Happy</strong>
+          </div>
+          <div class="status-card mood-stressed">
+            <span>Support need</span>
+            <strong>Low to medium</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">7-Day Mood Tracker</p>
+            <h2 class="font-heading text-2xl font-semibold">Weekly mood trail</h2>
+          </div>
+          <div class="text-sm text-muted-foreground">Color coded by mood</div>
+        </div>
+        <div class="mood-strip mt-4">
+          <div class="mood-day mood-happy"><span>Mon</span><strong>Happy</strong></div>
+          <div class="mood-day mood-neutral"><span>Tue</span><strong>Neutral</strong></div>
+          <div class="mood-day mood-happy"><span>Wed</span><strong>Happy</strong></div>
+          <div class="mood-day mood-stressed"><span>Thu</span><strong>Stressed</strong></div>
+          <div class="mood-day mood-happy"><span>Fri</span><strong>Happy</strong></div>
+          <div class="mood-day mood-neutral"><span>Sat</span><strong>Neutral</strong></div>
+          <div class="mood-day mood-happy"><span>Sun</span><strong>Happy</strong></div>
+        </div>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Smart Alerts</p>
+            <h2 class="font-heading text-2xl font-semibold">What needs attention</h2>
+          </div>
+          <span class="pill pill-coral">3 alerts</span>
+        </div>
+        <div class="stack-list mt-4">
+          <article class="alert-row alert-critical">
+            <div>
+              <div class="alert-chip">Critical</div>
+              <h3 class="font-medium mt-2">Stress has been high for 3 days</h3>
+              <p class="text-sm text-muted-foreground mt-1">She may need a calming check-in and some space to breathe.</p>
+            </div>
+            <div class="action-group">
+              <button class="wn-btn-outline js-toast-action" data-toast="Alert acknowledged">Acknowledge</button>
+              <button class="wn-btn-primary js-toast-action" data-toast="Care pulse sent">Send Care</button>
+              <button class="wn-btn-coral js-toast-action" data-toast="Alert dismissed">Dismiss</button>
+            </div>
+          </article>
+          <article class="alert-row alert-high">
+            <div>
+              <div class="alert-chip">High</div>
+              <h3 class="font-medium mt-2">Sleep routine is slipping</h3>
+              <p class="text-sm text-muted-foreground mt-1">A softer evening routine may help her recover energy.</p>
+            </div>
+            <div class="action-group">
+              <button class="wn-btn-outline js-toast-action" data-toast="Sleep alert acknowledged">Acknowledge</button>
+              <button class="wn-btn-primary js-toast-action" data-toast="Sleep care pulse sent">Send Care</button>
+              <button class="wn-btn-coral js-toast-action" data-toast="Sleep alert dismissed">Dismiss</button>
+            </div>
+          </article>
+          <article class="alert-row alert-medium">
+            <div>
+              <div class="alert-chip">Medium</div>
+              <h3 class="font-medium mt-2">She was less active than usual</h3>
+              <p class="text-sm text-muted-foreground mt-1">A quick walk or a voice hug could help.</p>
+            </div>
+            <div class="action-group">
+              <button class="wn-btn-outline js-toast-action" data-toast="Activity note acknowledged">Acknowledge</button>
+              <button class="wn-btn-primary js-toast-action" data-toast="Activity care pulse sent">Send Care</button>
+              <button class="wn-btn-coral js-toast-action" data-toast="Activity alert dismissed">Dismiss</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <aside class="space-y-6">
+      <div class="wn-card reveal-item">
+        <div class="section-head mb-4">
+          <div>
+            <p class="eyebrow">Care Actions</p>
+            <h2 class="font-heading text-2xl font-semibold">Send support fast</h2>
+          </div>
+        </div>
+        <div class="action-grid">
+          <button class="action-card js-toast-action" data-toast="Care pulse sent">
+            <span>💛</span><strong>Send Care Pulse</strong><small>Send a quick loving check-in</small>
+          </button>
+          <button class="action-card js-toast-action" data-toast="Voice hug sent">
+            <span>🎙️</span><strong>Voice Hug</strong><small>Record a warm audio message</small>
+          </button>
+          <button class="action-card js-toast-action" data-toast="Love note opened">
+            <span>💌</span><strong>Love Note</strong><small>Write a heartfelt message</small>
+          </button>
+          <button class="action-card js-toast-action" data-toast="Goal assigned">
+            <span>🎯</span><strong>Assign Goal</strong><small>Set a gentle supportive task</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head mb-4">
+          <div>
+            <p class="eyebrow">Care Pulse History</p>
+            <h2 class="font-heading text-2xl font-semibold">Recent pulses</h2>
+          </div>
+        </div>
+        <div class="history-list">
+          <article class="history-item"><strong>Thinking of you 💛</strong><p>2h ago</p></article>
+          <article class="history-item"><strong>You've got this 💪</strong><p>5h ago</p></article>
+          <article class="history-item"><strong>Love you Mom 🌸</strong><p>Yesterday</p></article>
+        </div>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head mb-4">
+          <div>
+            <p class="eyebrow">Gentle Goals</p>
+            <h2 class="font-heading text-2xl font-semibold">Completion tracker</h2>
+          </div>
+        </div>
+        <div class="goal-list">
+          <div class="goal-row goal-done"><span>✓</span><div><strong>Go for a 10-min walk</strong><p>Completed</p></div></div>
+          <div class="goal-row"><span>○</span><div><strong>Drink 8 glasses of water</strong><p>In progress</p></div></div>
+          <div class="goal-row"><span>○</span><div><strong>Sleep by 10:30 PM</strong><p>Assigned today</p></div></div>
+        </div>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head mb-4">
+          <div>
+            <p class="eyebrow">Love Notes</p>
+            <h2 class="font-heading text-2xl font-semibold">Read and send</h2>
+          </div>
+        </div>
+        <div class="notes-list">
+          <article class="note-card"><strong>From Ananya</strong><p>Dear Mom, I’m proud of you and I’m here for you.</p></article>
+          <article class="note-card"><strong>From Rohan</strong><p>Mom, take it slow today. You deserve rest.</p></article>
+        </div>
+        <textarea class="wn-input mt-4" rows="4" placeholder="Write a love note..."></textarea>
+        <button class="wn-btn-primary js-toast-action w-full mt-3" data-toast="Love note sent">Send Note</button>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head mb-4">
+          <div>
+            <p class="eyebrow">Voice Hugs</p>
+            <h2 class="font-heading text-2xl font-semibold">Audio list</h2>
+          </div>
+        </div>
+        <div class="voice-list">
+          <article class="voice-row">
+            <div class="voice-main"><button class="voice-play js-voice-play" data-toast-play="Playing Ananya's voice hug">▶</button><div><strong>Ananya</strong><p>0:15 • today</p></div></div>
+            <span class="voice-duration">0:15</span>
+          </article>
+          <article class="voice-row">
+            <div class="voice-main"><button class="voice-play js-voice-play" data-toast-play="Playing Rohan's voice hug">▶</button><div><strong>Rohan</strong><p>0:22 • yesterday</p></div></div>
+            <span class="voice-duration">0:22</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head mb-4">
+          <div>
+            <p class="eyebrow">AI Wellness Insight</p>
+            <h2 class="font-heading text-2xl font-semibold">How to support her</h2>
+          </div>
+        </div>
+        <div class="insight-box">
+          <p class="text-sm leading-relaxed text-foreground">
+            The strongest support signal right now is consistency. A brief evening voice hug, a calm tone, and a small next-day goal should help her feel seen without overwhelm.
+          </p>
+        </div>
+        <div class="insight-tags">
+          <span class="pill pill-soft">Best time: evening</span>
+          <span class="pill pill-soft">Focus: sleep</span>
+          <span class="pill pill-soft">Tone: gentle</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+(function () {
+  const page = document.querySelector('.child-dashboard');
+  if (!page) return;
+
+  const showToast = window.WellNestToast && window.WellNestToast.show ? window.WellNestToast.show : function (message) {
+    alert(message);
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const toastMessage = params.get('toast');
+  if (toastMessage) {
+    showToast(toastMessage, params.get('tone') || 'success');
+  }
+
+  document.querySelectorAll('.js-toast-action').forEach((button) => {
+    button.addEventListener('click', () => showToast(button.dataset.toast || 'Action completed', 'success'));
+  });
+
+  document.querySelectorAll('.js-voice-play').forEach((button) => {
+    let playing = false;
+    button.addEventListener('click', () => {
+      playing = !playing;
+      button.textContent = playing ? '❚❚' : '▶';
+      button.closest('.voice-row')?.classList.toggle('is-playing', playing);
+      showToast(button.dataset.toastPlay || 'Playing voice hug', 'success');
+    });
+  });
+})();
+</script>
+{% endblock %}

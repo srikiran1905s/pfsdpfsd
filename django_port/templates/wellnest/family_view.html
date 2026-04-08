@@ -1,0 +1,298 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<div class="family-dashboard page-fade">
+  <section class="hero-card wn-glass-card reveal-item soft-float">
+    <div class="hero-copy">
+      <p class="eyebrow">Family Member View</p>
+      <h1 class="font-heading text-4xl font-semibold mt-2">Priya’s wellness snapshot</h1>
+      <p class="text-muted-foreground mt-3 max-w-2xl">
+        Track your mother’s daily mood, respond with care, and keep every support action gentle, timely, and easy to act on.
+      </p>
+      <div class="hero-meta">
+        <span class="pill pill-green">Last updated 12 min ago</span>
+        <span class="pill pill-soft">Status: Resting at home</span>
+      </div>
+    </div>
+    <div class="hero-badge halo-pulse">
+      <div class="hero-badge-inner">
+        <span class="text-4xl">🌸</span>
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-muted-foreground">Today’s mood</p>
+          <p class="font-heading text-2xl font-semibold">Happy</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-[1.4fr_1fr] gap-6 mt-6 max-[1100px]:grid-cols-1">
+    <div class="space-y-6">
+      <div class="wn-card reveal-item">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">7-Day Mood Tracker</p>
+            <h2 class="font-heading text-2xl font-semibold">Mood trend</h2>
+          </div>
+          <div class="text-sm text-muted-foreground">Happy, neutral, stressed</div>
+        </div>
+        <div class="mood-strip">
+          <div class="mood-day mood-happy"><span>Mon</span><strong>Happy</strong></div>
+          <div class="mood-day mood-neutral"><span>Tue</span><strong>Neutral</strong></div>
+          <div class="mood-day mood-happy"><span>Wed</span><strong>Happy</strong></div>
+          <div class="mood-day mood-stressed"><span>Thu</span><strong>Stressed</strong></div>
+          <div class="mood-day mood-happy"><span>Fri</span><strong>Happy</strong></div>
+          <div class="mood-day mood-neutral"><span>Sat</span><strong>Neutral</strong></div>
+          <div class="mood-day mood-happy"><span>Sun</span><strong>Happy</strong></div>
+        </div>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Smart Alerts</p>
+            <h2 class="font-heading text-2xl font-semibold">Care signals</h2>
+          </div>
+          <span class="pill pill-coral">2 need attention</span>
+        </div>
+
+        <div class="stack-list">
+          <article class="alert-row alert-critical">
+            <div>
+              <div class="alert-chip">Critical</div>
+              <h3 class="font-medium mt-2">Mom’s stress has been elevated for 3 days</h3>
+              <p class="text-sm text-muted-foreground mt-1">Mood has been stressed or low for multiple check-ins.</p>
+            </div>
+            <div class="action-group">
+              <button class="wn-btn-outline js-toast-action" data-toast="Alert acknowledged">Acknowledge</button>
+              <button class="wn-btn-primary js-toast-action" data-toast="Care pulse sent to Priya">Send Care</button>
+              <button class="wn-btn-coral js-toast-action" data-toast="Alert dismissed">Dismiss</button>
+            </div>
+          </article>
+
+          <article class="alert-row alert-high">
+            <div>
+              <div class="alert-chip">High</div>
+              <h3 class="font-medium mt-2">Sleep quality is down this week</h3>
+              <p class="text-sm text-muted-foreground mt-1">A calmer evening routine may help her reset.</p>
+            </div>
+            <div class="action-group">
+              <button class="wn-btn-outline js-toast-action" data-toast="Sleep alert acknowledged">Acknowledge</button>
+              <button class="wn-btn-primary js-toast-action" data-toast="Suggested care pulse sent">Send Care</button>
+              <button class="wn-btn-coral js-toast-action" data-toast="Sleep alert dismissed">Dismiss</button>
+            </div>
+          </article>
+
+          <article class="alert-row alert-medium">
+            <div>
+              <div class="alert-chip">Medium</div>
+              <h3 class="font-medium mt-2">Weekly routine shift detected</h3>
+              <p class="text-sm text-muted-foreground mt-1">Morning movement is lighter than usual.</p>
+            </div>
+            <div class="action-group">
+              <button class="wn-btn-outline js-toast-action" data-toast="Routine note saved">Acknowledge</button>
+              <button class="wn-btn-primary js-toast-action" data-toast="Gentle reminder prepared">Send Care</button>
+              <button class="wn-btn-coral js-toast-action" data-toast="Routine alert dismissed">Dismiss</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 max-[800px]:grid-cols-1">
+        <div class="wn-card reveal-item">
+          <div class="section-head mb-4">
+            <div>
+              <p class="eyebrow">Care Actions</p>
+              <h2 class="font-heading text-2xl font-semibold">How do you want to support her?</h2>
+            </div>
+          </div>
+          <div class="action-grid">
+            <button class="action-card js-toast-action" data-toast="Care Pulse sent">
+              <span>💛</span>
+              <strong>Send Care Pulse</strong>
+              <small>A quick note of love</small>
+            </button>
+            <button class="action-card js-toast-action" data-toast="Voice Hug started">
+              <span>🎙️</span>
+              <strong>Voice Hug</strong>
+              <small>Record a warm voice message</small>
+            </button>
+            <button class="action-card js-toast-action" data-toast="Love Note composer opened">
+              <span>💌</span>
+              <strong>Love Note</strong>
+              <small>Write something thoughtful</small>
+            </button>
+            <button class="action-card js-toast-action" data-toast="Goal assigned">
+              <span>🎯</span>
+              <strong>Assign Goal</strong>
+              <small>Set a tiny supportive step</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="wn-card reveal-item">
+          <div class="section-head mb-4">
+            <div>
+              <p class="eyebrow">AI Wellness Insight</p>
+              <h2 class="font-heading text-2xl font-semibold">Suggested support</h2>
+            </div>
+          </div>
+          <div class="insight-box">
+            <p class="text-sm leading-relaxed text-foreground">
+              Priya looks more settled when her evening routine is predictable. Try sending a short voice hug around 7 PM,
+              follow it with a calming check-in, and keep tomorrow’s goal small and specific.
+            </p>
+          </div>
+          <div class="insight-tags">
+            <span class="pill pill-soft">Best time: evening</span>
+            <span class="pill pill-soft">Tone: gentle</span>
+            <span class="pill pill-soft">Focus: sleep</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="space-y-6">
+      <div class="wn-card reveal-item">
+        <div class="section-head mb-4">
+          <div>
+            <p class="eyebrow">Care Pulse History</p>
+            <h2 class="font-heading text-2xl font-semibold">Recent messages</h2>
+          </div>
+        </div>
+        <div class="history-list">
+          <article class="history-item">
+            <strong>Thinking of you 💛</strong>
+            <p>Ananya • 2h ago</p>
+          </article>
+          <article class="history-item">
+            <strong>You’ve got this 💪</strong>
+            <p>Rohan • 5h ago</p>
+          </article>
+          <article class="history-item">
+            <strong>Love you Mom 🌸</strong>
+            <p>Ananya • Yesterday</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head mb-4">
+          <div>
+            <p class="eyebrow">Gentle Goals Tracker</p>
+            <h2 class="font-heading text-2xl font-semibold">Assigned goals</h2>
+          </div>
+        </div>
+        <div class="goal-list">
+          <div class="goal-row goal-done">
+            <span>✓</span>
+            <div>
+              <strong>Go for a 10-min walk</strong>
+              <p>Assigned by Ananya • Completed</p>
+            </div>
+          </div>
+          <div class="goal-row">
+            <span>○</span>
+            <div>
+              <strong>Drink 8 glasses of water</strong>
+              <p>Assigned by Rohan • In progress</p>
+            </div>
+          </div>
+          <button class="wn-btn-primary js-toast-action w-full mt-3" data-toast="Goal marked as done">Mark selected goal done</button>
+        </div>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head mb-4">
+          <div>
+            <p class="eyebrow">Love Notes</p>
+            <h2 class="font-heading text-2xl font-semibold">Read and send</h2>
+          </div>
+        </div>
+        <div class="notes-list">
+          <article class="note-card">
+            <strong>From Ananya</strong>
+            <p>Dear Mom, I just wanted to say how proud I am of you. Keep going gently.</p>
+          </article>
+          <article class="note-card">
+            <strong>From Rohan</strong>
+            <p>Mom, thank you for always being there. You deserve softness too.</p>
+          </article>
+        </div>
+        <textarea class="wn-input mt-4" rows="4" placeholder="Write a new love note..."></textarea>
+        <button class="wn-btn-primary js-toast-action w-full mt-3" data-toast="Love note sent">Send Note</button>
+      </div>
+
+      <div class="wn-card reveal-item">
+        <div class="section-head mb-4">
+          <div>
+            <p class="eyebrow">Voice Hugs</p>
+            <h2 class="font-heading text-2xl font-semibold">Audio list</h2>
+          </div>
+        </div>
+        <div class="voice-list">
+          <article class="voice-row">
+            <div class="voice-main">
+              <button class="voice-play js-voice-play" data-toast-play="Playing voice hug from Ananya">▶</button>
+              <div>
+                <strong>Ananya</strong>
+                <p>0:15 • today</p>
+              </div>
+            </div>
+            <span class="voice-duration">0:15</span>
+          </article>
+          <article class="voice-row">
+            <div class="voice-main">
+              <button class="voice-play js-voice-play" data-toast-play="Playing voice hug from Rohan">▶</button>
+              <div>
+                <strong>Rohan</strong>
+                <p>0:22 • yesterday</p>
+              </div>
+            </div>
+            <span class="voice-duration">0:22</span>
+          </article>
+        </div>
+      </div>
+    </aside>
+  </section>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+(function () {
+  const page = document.querySelector('.family-dashboard');
+  if (!page) return;
+
+  const toastHost = document.createElement('div');
+  toastHost.className = 'toast-host';
+  document.body.appendChild(toastHost);
+
+  const showToast = (message, tone) => {
+    const toast = document.createElement('div');
+    toast.className = `toast ${tone || 'success'}`;
+    toast.textContent = message;
+    toastHost.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 250);
+    }, 2400);
+  };
+
+  document.querySelectorAll('.js-toast-action').forEach((button) => {
+    button.addEventListener('click', () => {
+      showToast(button.dataset.toast || 'Action completed');
+    });
+  });
+
+  document.querySelectorAll('.js-voice-play').forEach((button) => {
+    let active = false;
+    button.addEventListener('click', () => {
+      active = !active;
+      button.textContent = active ? '❚❚' : '▶';
+      button.closest('.voice-row')?.classList.toggle('is-playing', active);
+      showToast(button.dataset.toastPlay || 'Playing voice hug');
+    });
+  });
+})();
+</script>
+{% endblock %}

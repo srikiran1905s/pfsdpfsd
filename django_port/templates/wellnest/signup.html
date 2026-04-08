@@ -1,0 +1,32 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<div class="min-h-screen flex" style="background: hsl(var(--wn-bg));">
+  <div class="w-[40%] hidden lg:flex flex-col items-center justify-center p-12" style="background: hsl(var(--wn-green));">
+    <svg width="180" height="180" viewBox="0 0 200 200" fill="none">
+      <path d="M100 20C60 20 28 60 28 100c0 40 32 80 72 80 8-20 12-44 12-80s8-48 24-72c-10-4-24-8-36-8z" fill="white" opacity="0.3" />
+      <path d="M100 20c24 0 48 24 64 64-24 8-40 32-40 56 0 24-8 40-24 40V20z" fill="white" opacity="0.2" />
+    </svg>
+    <p class="text-white/90 text-center text-lg leading-relaxed max-w-xs mt-6">"Every journey begins with a single step 🌱"</p>
+  </div>
+  <div class="flex-1 flex items-center justify-center p-8">
+    <div class="wn-card w-full max-w-[480px] fade-up">
+      <h1 class="font-heading text-[32px] font-semibold mb-1">Join WellNest 🌿</h1>
+      <p class="text-muted-foreground text-sm mb-6">Create your wellness journey</p>
+      <form action="/role-select/" method="get" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="text-sm font-medium mb-1 block">First Name *</label><input class="wn-input" /></div>
+          <div><label class="text-sm font-medium mb-1 block">Last Name</label><input class="wn-input" /></div>
+        </div>
+        <div><label class="text-sm font-medium mb-1 block">Username *</label><input class="wn-input" /></div>
+        <div><label class="text-sm font-medium mb-1 block">Email *</label><input type="email" class="wn-input" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="text-sm font-medium mb-1 block">Password *</label><input type="password" class="wn-input" /></div>
+          <div><label class="text-sm font-medium mb-1 block">Confirm *</label><input type="password" class="wn-input" /></div>
+        </div>
+        <button type="submit" class="wn-btn-primary w-full">Create My Account 🌱</button>
+      </form>
+      <p class="text-sm text-center text-muted-foreground mt-4">Already have an account? <a href="/login/" class="text-primary font-medium hover:underline">Login</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<div class="max-w-2xl mx-auto py-8">
+  <div class="flex items-center gap-2 mb-8">
+    <div class="flex-1 h-1.5 rounded-full bg-muted overflow-hidden"><div class="h-full rounded-full" style="background: hsl(var(--wn-green)); width: 20%;"></div></div>
+    <span class="text-xs text-muted-foreground ml-2">1/5</span>
+  </div>
+  <div class="wn-card">
+    <h2 class="font-heading text-3xl font-semibold mb-6">How did you sleep? 🌙</h2>
+    <div class="grid grid-cols-3 gap-4 mb-8">
+      <button class="wn-card" style="height:120px;"><div class="text-3xl">🌑</div><div class="text-sm mt-2">Rough night</div></button>
+      <button class="wn-card" style="height:120px;"><div class="text-3xl">🌓</div><div class="text-sm mt-2">So-so</div></button>
+      <button class="wn-card" style="height:120px;"><div class="text-3xl">🌕</div><div class="text-sm mt-2">Slept well</div></button>
+    </div>
+    <h3 class="font-heading text-2xl mb-3">Anything on your mind? 📝</h3>
+    <textarea class="wn-input resize-none" rows="5" placeholder="Today I feel..."></textarea>
+    <div class="flex gap-3 mt-6">
+      <a href="/dashboard/" class="wn-btn-outline">Back</a>
+      <a href="/dashboard/" class="wn-btn-primary">Save My Day 💛</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

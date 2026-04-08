@@ -1,0 +1,74 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<section class="mb-6">
+  <p class="eyebrow">Mother Dashboard</p>
+  <h1 class="font-heading text-3xl font-semibold">Your personal wellness space</h1>
+  <p class="text-sm text-muted-foreground mt-1">Track your routine, mood, and recovery from one place.</p>
+</section>
+
+<div class="grid-main-3">
+  <div class="space-y-6">
+    <div class="wn-card flex flex-col items-center relative">
+      <div class="relative">
+        <svg width="200" height="200" class="-rotate-90">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="hsl(var(--border))" stroke-width="10" />
+          <circle cx="100" cy="100" r="80" fill="none" stroke="hsl(var(--wn-green))" stroke-width="10" stroke-linecap="round" stroke-dasharray="502" stroke-dashoffset="110"/>
+        </svg>
+        <div class="absolute top-[76px] left-[74px] font-heading text-3xl font-bold">78%</div>
+      </div>
+      <p class="text-sm text-muted-foreground mt-2">FLOURISHING 🌸</p>
+      <p class="text-sm font-medium mt-1" style="color: hsl(var(--wn-gold));">🔥 12 day streak</p>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <a href="/checkin/?section=sleep" class="wn-card p-4 text-center" style="border-left: 3px solid hsl(var(--wn-green));"><div class="text-2xl">🌙</div><p class="text-xs text-muted-foreground mt-1">Sleep</p><p class="text-sm font-medium mt-0.5">Good</p></a>
+      <a href="/checkin/?section=mood" class="wn-card p-4 text-center" style="border-left: 3px solid hsl(var(--wn-green));"><div class="text-2xl">💛</div><p class="text-xs text-muted-foreground mt-1">Mood</p><p class="text-sm font-medium mt-0.5">Happy</p></a>
+      <a href="/checkin/?section=activity" class="wn-card p-4 text-center" style="border-left: 3px solid hsl(var(--wn-green));"><div class="text-2xl">🚶</div><p class="text-xs text-muted-foreground mt-1">Activity</p><p class="text-sm font-medium mt-0.5">Walked</p></a>
+      <a href="/checkin/?section=diet" class="wn-card p-4 text-center" style="border-left: 3px solid hsl(var(--wn-gold));"><div class="text-2xl">🥗</div><p class="text-xs text-muted-foreground mt-1">Diet</p><p class="text-sm font-medium mt-0.5">Log now</p></a>
+    </div>
+  </div>
+
+  <div class="space-y-6">
+    <div class="wn-glass-card">
+      <h2 class="font-heading text-2xl font-semibold">Good morning, Priya 🌸</h2>
+      <p class="text-sm text-muted-foreground italic mt-2">You've been doing wonderfully this week. Remember to take a moment for yourself today.</p>
+      <div class="mt-3 px-4 py-2 rounded-xl text-sm" style="background: hsl(var(--wn-gold) / 0.1);">💌 You have a new care pulse! <span class="text-muted-foreground">Tap to view</span></div>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <a href="/checkin/" class="wn-card block"><span class="text-3xl">💛</span><h3 class="font-heading text-lg font-semibold mt-3">How are you today?</h3><p class="text-xs text-muted-foreground mt-1">Your daily check-in</p></a>
+      <a href="/journey/" class="wn-card block"><span class="text-3xl">🌿</span><h3 class="font-heading text-lg font-semibold mt-3">Your Journey</h3><p class="text-xs text-muted-foreground mt-1">Tree, badges, calendar</p></a>
+      <a href="/family-view/" class="wn-card block"><span class="text-3xl">💕</span><h3 class="font-heading text-lg font-semibold mt-3">Family</h3><p class="text-xs text-muted-foreground mt-1">Send love, view support</p></a>
+      <a href="/sanctuary/" class="wn-card block"><span class="text-3xl">🧘</span><h3 class="font-heading text-lg font-semibold mt-3">Sanctuary</h3><p class="text-xs text-muted-foreground mt-1">Breathe and unwind</p></a>
+    </div>
+  </div>
+
+  <div class="space-y-6">
+    <div class="wn-card">
+      <p class="text-xs text-muted-foreground mb-3">This week</p>
+      <div class="flex gap-2 justify-center">
+        <div class="w-6 h-6 rounded-full bg-wn-green"></div><div class="w-6 h-6 rounded-full bg-wn-gold"></div><div class="w-6 h-6 rounded-full bg-wn-green"></div><div class="w-6 h-6 rounded-full bg-wn-green"></div><div class="w-6 h-6 rounded-full bg-wn-coral"></div><div class="w-6 h-6 rounded-full bg-muted"></div><div class="w-6 h-6 rounded-full bg-muted"></div>
+      </div>
+    </div>
+    <div class="wn-card">
+      <div class="flex items-center gap-2 mb-3"><span class="text-sm">✨</span><h4 class="text-sm font-medium" style="color: hsl(var(--wn-lavender));">Nesti says...</h4></div>
+      <p class="text-sm text-muted-foreground italic leading-relaxed">Your sleep has been improving this week! Keep maintaining that bedtime routine.</p>
+    </div>
+    <div class="wn-card">
+      <p class="text-sm font-medium mb-3">Your weekly report is ready 📊</p>
+      <canvas id="weeklyBar" height="80"></canvas>
+      <a href="/reports/" class="wn-btn-outline w-full mt-3 text-center text-sm">View Reports</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block page_js %}
+<script>
+const ctx = document.getElementById('weeklyBar');
+if (ctx) {
+  new Chart(ctx, {
+    type: 'bar',
+    data: { labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], datasets: [{ data: [12,9,14,11,13,8,10], backgroundColor: 'rgba(61,158,122,0.9)', borderRadius: 4 }] },
+    options: { plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { display: false, suggestedMax: 15 } } }
+  });
+}
+</script>
+{% endblock %}

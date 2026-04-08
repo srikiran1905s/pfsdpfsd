@@ -1,0 +1,34 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<h1 class="font-heading text-3xl font-semibold mb-6">Your Reports 📊</h1>
+<div class="flex gap-1 mb-6">
+  <button class="px-4 py-2 rounded-xl text-sm font-medium text-white" style="background: hsl(var(--wn-green));">This Week</button>
+  <button class="px-4 py-2 rounded-xl text-sm text-muted-foreground">Risk Prediction</button>
+  <button class="px-4 py-2 rounded-xl text-sm text-muted-foreground">Topic Insights</button>
+  <button class="px-4 py-2 rounded-xl text-sm text-muted-foreground">Monthly Insight</button>
+</div>
+<div class="space-y-6">
+  <div class="grid grid-cols-4 gap-4 max-[1000px]:grid-cols-2">
+    <div class="wn-card text-center"><p class="font-heading text-4xl font-bold">5/7</p><p class="text-xs text-muted-foreground mt-2">Days Logged</p></div>
+    <div class="wn-card text-center"><p class="font-heading text-4xl font-bold">4</p><p class="text-xs text-muted-foreground mt-2">Good Sleep Nights</p></div>
+    <div class="wn-card text-center"><p class="font-heading text-4xl font-bold">5</p><p class="text-xs text-muted-foreground mt-2">Active Days</p></div>
+    <div class="wn-card text-center"><p class="font-heading text-4xl font-bold">🌸 Happy</p><p class="text-xs text-muted-foreground mt-2">Dominant Mood</p></div>
+  </div>
+  <div class="grid grid-cols-[1fr_280px] gap-6 max-[1200px]:grid-cols-1">
+    <div class="wn-card"><h3 class="font-heading text-lg mb-4">Weekly Wellness Score</h3><canvas id="reportsBar" height="260"></canvas></div>
+    <div class="wn-card"><h3 class="font-heading text-lg mb-2">Mood Distribution</h3><canvas id="reportsPie" height="220"></canvas></div>
+  </div>
+</div>
+{% endblock %}
+{% block page_js %}
+<script>
+const rb = document.getElementById('reportsBar');
+if (rb) {
+  new Chart(rb, {type:'bar', data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], datasets:[{data:[12,9,14,11,13,8,10], backgroundColor:['#3D9E7A','#E8735A','#3D9E7A','#3D9E7A','#F2B84B','#E8735A','#3D9E7A']}]}, options:{plugins:{legend:{display:false}}}});
+}
+const rp = document.getElementById('reportsPie');
+if (rp) {
+  new Chart(rp, {type:'doughnut', data:{labels:['Happy','Calm','Stressed','Tired'], datasets:[{data:[3,2,1,1], backgroundColor:['#D4EDE3','#B8D4C8','#E8D4F0','#C8D4E8']}]}});
+}
+</script>
+{% endblock %}

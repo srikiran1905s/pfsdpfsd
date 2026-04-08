@@ -1,0 +1,28 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<div class="min-h-screen flex" style="background: hsl(var(--wn-bg));">
+  <div class="w-[40%] hidden lg:flex flex-col items-center justify-center p-12 mother-login-panel">
+    <p class="text-white/90 text-center text-lg leading-relaxed max-w-xs">"Your wellness is a gift to everyone around you 💛"</p>
+  </div>
+  <div class="flex-1 flex items-center justify-center p-8">
+    <div class="wn-card w-full max-w-[420px] fade-up">
+      <p class="eyebrow mb-2">Mother Login</p>
+      <h1 class="font-heading text-[32px] font-semibold mb-1">Welcome back, Mama 🌿</h1>
+      <p class="text-muted-foreground text-sm mb-8">Sign in to your wellness dashboard.</p>
+      <form action="/login/mother/" method="post" class="space-y-5">
+        {% csrf_token %}
+        <div>
+          <label class="text-sm font-medium mb-1.5 block">Email address</label>
+          <input type="email" name="email" class="wn-input" placeholder="you@example.com" required />
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1.5 block">Password</label>
+          <input type="password" name="password" class="wn-input" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="wn-btn-primary w-full">Login as Mother</button>
+      </form>
+      <a href="/login/child/" class="wn-btn-outline w-full mt-4 text-center">Go to Child Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

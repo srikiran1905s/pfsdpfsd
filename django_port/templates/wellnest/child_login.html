@@ -1,0 +1,32 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<div class="min-h-screen flex" style="background: hsl(var(--wn-bg));">
+  <div class="w-[40%] hidden lg:flex flex-col items-center justify-center p-12 child-login-panel">
+    <p class="text-white/90 text-center text-lg leading-relaxed max-w-xs">"A gentle bridge between you and mom 💕"</p>
+  </div>
+  <div class="flex-1 flex items-center justify-center p-8">
+    <div class="wn-card w-full max-w-[460px] fade-up">
+      <p class="eyebrow mb-2">Child Login</p>
+      <h1 class="font-heading text-[32px] font-semibold mb-1">Support your mom from here 💛</h1>
+      <p class="text-muted-foreground text-sm mb-8">Use linked emails to open the child dashboard.</p>
+      <form action="/login/child/" method="post" class="space-y-5">
+        {% csrf_token %}
+        <div>
+          <label class="text-sm font-medium mb-1.5 block">Child Email</label>
+          <input type="email" name="child_email" class="wn-input" placeholder="child@example.com" required />
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1.5 block">Mother Email (optional)</label>
+          <input type="email" name="mother_email" class="wn-input" placeholder="mother@example.com" />
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1.5 block">Password</label>
+          <input type="password" name="password" class="wn-input" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="wn-btn-primary w-full">Login as Child</button>
+      </form>
+      <a href="/login/mother/" class="wn-btn-outline w-full mt-4 text-center">Go to Mother Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

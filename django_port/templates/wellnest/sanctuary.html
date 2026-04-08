@@ -1,0 +1,20 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<div class="min-h-[calc(100vh-7rem)] flex flex-col items-center relative -mx-6 -mt-6 p-6" style="background: linear-gradient(135deg, #D4EDE3, #B8D4C8, hsl(36,33%,93%));">
+  <div class="flex gap-2 mb-12">
+    <button class="px-4 py-2 rounded-xl text-sm font-medium text-white" style="background: hsl(var(--wn-green));">🌿 Forest</button>
+    <button class="px-4 py-2 rounded-xl text-sm font-medium text-foreground/70 bg-card/50">🌊 Ocean</button>
+    <button class="px-4 py-2 rounded-xl text-sm font-medium text-foreground/70 bg-card/50">☁️ Clouds</button>
+  </div>
+  <div class="flex flex-col items-center">
+    <div class="relative flex items-center justify-center" style="width:300px;height:300px;">
+      <div class="absolute rounded-full" style="width:250px;height:250px;border:3px solid hsl(var(--wn-green));opacity:0.3;"></div>
+      <div class="absolute rounded-full" style="width:200px;height:200px;background:hsl(var(--wn-green)/0.08);border:2px solid hsl(var(--wn-green));"></div>
+      <div class="relative z-10 text-center"><p class="font-heading text-xl font-semibold">Breathe In 🌬️</p><p class="text-sm text-muted-foreground mt-2">0:00</p></div>
+    </div>
+    <button class="wn-btn-primary mt-8">Start Breathing</button>
+  </div>
+  <button class="wn-btn-outline mt-8">Try Grounding Exercise 🌿</button>
+  <a href="/dashboard/" class="text-sm text-muted-foreground hover:underline mt-6">Back to Dashboard</a>
+</div>
+{% endblock %}

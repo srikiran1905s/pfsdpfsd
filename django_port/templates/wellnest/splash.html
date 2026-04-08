@@ -1,0 +1,23 @@
+{% extends 'wellnest/base.html' %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #F5F0E8, #D4EDE3, #F5F0E8);">
+  <div class="relative z-10 flex flex-col items-center text-center px-4">
+    <div class="fade-up">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <ellipse cx="60" cy="60" rx="50" ry="50" fill="hsl(var(--wn-green))" opacity="0.08" />
+        <path d="M60 20C40 20 24 40 24 60c0 20 16 40 36 40 4-12 8-24 8-40s4-24 12-36c-6-2-14-4-20-4z" fill="hsl(var(--wn-green))" opacity="0.7" />
+        <path d="M60 20c12 0 24 12 32 32-12 4-20 16-20 28s-4 20-12 20V20z" fill="hsl(var(--wn-green))" opacity="0.4" />
+      </svg>
+    </div>
+    <h1 class="font-heading text-[56px] font-bold text-foreground mt-6 fade-up">WellNest</h1>
+    <p class="font-body text-lg text-muted-foreground mt-2 fade-up">Your gentle wellness companion 🌿</p>
+    <p class="font-body text-sm text-muted-foreground italic mt-1 fade-up">Made for the women who care for everyone else.</p>
+    <div class="flex flex-col items-center gap-3 mt-10 fade-up">
+      <a href="/login/mother/" class="wn-btn-primary w-[220px] text-center">Mother Login</a>
+      <a href="/login/child/" class="wn-btn-outline w-[220px] text-center">Child Login</a>
+      <a href="/signup/" class="text-primary font-medium text-sm hover:underline underline-offset-4">Create an account</a>
+      <a href="/dashboard/" class="text-xs text-muted-foreground hover:underline mt-2">Continue as guest</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
